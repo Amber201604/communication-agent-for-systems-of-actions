@@ -1,0 +1,28 @@
+# Render blueprint (https://render.com/docs/blueprint-spec)
+# One-click deploy: connect this repo in the Render dashboard, then set the
+# OPENAI_API_KEY secret. Chosen for its low learning curve vs. AWS.
+services:
+  - type: web
+    name: communication-agent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: COMMS_ENV
+        value: prod
+      - key: COMMS_PM_BRIDGE_MODE
+        value: http
+      - key: COMMS_PM_BRIDGE_URL
+        sync: false
+      - key: COMMS_PM_BRIDGE_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: COMMS_MODEL_LIGHT
+        value: gpt-5.6-terra
+      - key: COMMS_MODEL_MEDIUM
+        value: gpt-5.6-sol
+      - key: COMMS_MODEL_HEAVY
+        value: gpt-5.6-luna
